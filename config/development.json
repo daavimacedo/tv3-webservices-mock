@@ -1,0 +1,13 @@
+{
+  "host": "127.0.0.1",
+  "port": 44642,
+  "mode": "development",
+  "logLevel": "info",
+  "client": {
+    "type": "associated",
+    "appId": "mock-app-a",
+    "serviceId": "mock-service-a",
+    "runtime": "html5"
+  },
+  "currentServiceId": "mock-service-a"
+}

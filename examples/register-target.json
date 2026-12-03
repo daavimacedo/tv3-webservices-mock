@@ -1,0 +1,13 @@
+{
+  "displayName": "Mock 047 Target",
+  "filters": [
+    {
+      "scheme": "https",
+      "host": "target.example",
+      "path": "/deep-link-test"
+    },
+    {
+      "scheme": "MyTargetApp"
+    }
+  ]
+}

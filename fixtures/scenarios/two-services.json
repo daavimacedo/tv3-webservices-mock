@@ -1,0 +1,49 @@
+{
+  "services": [
+    {
+      "serviceId": "service-a",
+      "applications": [
+        {
+          "appId": "urn:mock:main-a",
+          "runtime": "html5",
+          "controlCode": "AUTOSTART"
+        },
+        {
+          "appId": "urn:mock:target-a",
+          "runtime": "html5",
+          "controlCode": "PRESENT",
+          "targetApplication": {
+            "displayName": "Target A",
+            "filters": [
+              {
+                "scheme": "https",
+                "host": "target.example",
+                "path": "/deep-link-test"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "serviceId": "service-b",
+      "applications": [
+        {
+          "appId": "urn:mock:target-b",
+          "runtime": "ncl",
+          "controlCode": "PRESENT",
+          "targetApplication": {
+            "displayName": "Target B",
+            "filters": [
+              {
+                "scheme": "https",
+                "host": "target.example",
+                "path": "/deep-link-test"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "tv3-webservices-mock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local development mock for ST3_C_F_047; not receiver conformance evidence",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

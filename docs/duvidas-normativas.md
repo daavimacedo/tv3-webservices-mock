@@ -1,0 +1,29 @@
+# Dúvidas normativas e limitações abertas
+
+Fonte: ABNT NBR 25608:2025, recorte local norma-webservices-047.pdf. Não alterar originais nem TCs para ajustar o mock. Nenhuma decisão incompatível está autorizada implicitamente por este documento.
+
+| ID | Referência | Dúvida | Tratamento nesta etapa |
+| --- | --- | --- | --- |
+| D-01 | C.6.7.4.3; TC 001_001 | displayName/running opcionais na listagem, exigidos pelo TC | Perfil inclui ambos; efeitos BALD simulados, TC partial e ausência legítima desses campos na IUT continua pendente |
+| D-02 | Tabela C.42; C.6.7.3.5; TCs 014_001–003 | canonicalName obrigatório na tabela versus atualização só por targetId; atualização só por canonicalName sem displayName | Stand-alone adiado; needs-clarification |
+| D-03 | Tabela 10 versus 10.1.3 | controlCode ausente tem padrões PRESENT e AUTOSTART divergentes | Fixture exige valor explícito PRESENT/AUTOSTART; não simula execução ou um padrão ausente |
+| D-04 | Tabelas C.42/C.43; TC 018_001 | Falta algoritmo detalhado de correspondência: caixa, prefixos, curingas, barras, encoding e normalização | Somente componentes literais; decisões explícitas em decisoes-mock.md; demais equivalências needs-clarification |
+| D-05 | Tabela C.42, filters | Lista vazia, campo omitido e semântica de limpeza não detalhados além de um ou mais filtros | MVP exige lista não vazia; não declarar regra universal de remoção por lista vazia |
+| D-06 | C.6.7.3.5; TCs 016 | Detecção de autenticidade é faculdade normativa, TCs a pressupõem | Não implementar stand-alone; registrar capacidade futuramente |
+| D-07 | TC 010_001; Tabela C.45 | Observador de deep link após remoção deve respeitar runtime e ID não registrado | Remoção de registro/filtros/execução/chamada pendente implementada em memória; mecanismo real de observação após remoção permanece pendente, TC 010_001 partial |
+| D-08 | Documento TA: Test Case IDs | Referências como 0087_001, 0107_001, 01100_0010 e outros não existem no catálogo concreto | cobertura-tcs.md usa os 82 IDs do documento TC; preservar divergências editoriais |
+| D-09 | C.4.1.5; C.6.1.2/C.6.1.3 ausentes do recorte | Exemplo do header traduzido como Autorização: Portador e contratos completos de emissão não disponíveis | Não emitir/validar tokens neste MVP; conferir literal interoperável antes dessa etapa |
+| D-10 | Tabela C.44, observações | Loja, confirmação, término de serviço e seleção entre filtros iguais dependem da plataforma | Condições de confirmação/recursos/rede são simuladas explicitamente; sem UI/loja/término automático de contexto. Seleção múltipla exige escolha administrativa (D-17) |
+| D-11 | C.6.7.3.3 | Estrutura persistente de identidade versus primeiro armazenamento só em memória | Preservar durante processo/reseleção; reinício é limitação partial, não simulação de desligamento |
+| D-12 | Tabela C.42, atualização | Política de renomear displayName, campos desconhecidos e atualizar outro associado não detalhada | Nome informado substitui; desconhecidos ignorados; targetId fornecido atualiza registro existente, sem regra adicional de propriedade inventada; revisar antes de ampliar segurança |
+| D-13 | 10.1 / Tabela 10 versus C.6.7.3.3 | Precedência de atualização BALD diante de filtros/nome já redefinidos pela API e significado de omitir apps em nova sinalização | Carga de fixture é aditiva e preserva targets existentes (retained=true). Atualização dinâmica de BALD e remoção por omissão não implementadas; evento explícito remove da base privada |
+| D-14 | C.6.7.3.3; identidade de Broadcaster Application | Identidade compartilhada entre serviços e mudança de runtime durante atualização de aplicação não detalhadas neste recorte | Manter chave (serviceId,appId) do MVP; runtime de chave existente é imutável nesta simulação; rejeitar conflito sem mutação |
+| D-15 | 10.1.3; controlCode | Como conciliar AUTOSTART com o recorte pré-execução pedido neste incremento | Aceitar metadado explícito sem executar; demais códigos/efeitos de ciclo de vida não suportados, sem atribuir essa limitação à norma |
+| D-16 | C.6.7.3.2 e C.6.7.3.3 | Identificador após remover e depois reintroduzir uma app; solicitações de runtime já removido | ID novo na reintrodução explícita e rejeição 106 de pedidos sem runtime/vínculo vigente são políticas do mock; preservar ID em troca de serviço e registros sucessivos |
+| D-17 | C.6.7.3.5; Tabela C.44 | Escolha quando vários alvos têm filtros compatíveis | Exigir escolha administrativa explícita; não escolher pela ordem. Sem recurso de escolha configurado, 200 sem efeitos como limitação do mock, não erro normativo universal de conflito |
+| D-18 | C.6.7.5.1–2; TC 034/035 | Start repetido, stop com prioridade e mistura de formas não completamente detalhados | Start já em execução: 401 no modelo; stop omite prioridade; formas mistas: 101/body. Políticas documentadas, não novas assertivas normativas |
+| D-19 | Tabela C.45, restrição de ambiente de execução | Granularidade do vínculo entre cliente e targetId quando duas apps compartilham runtime | Perfil exige runtime e identidade proprietária; rejeita observador de outra app com 106 e preserva chamada. Revisar integração real antes de ampliar essa política |
+| D-20 | C.6.7.6.3; TC 049_001 | Efeitos de término de sessão além do descarte volátil e reinício real do receptor | end-session limpa chamadas e execução, mantém registros/filtros/contexto e configuração do cenário; não declara evidência de power-cycle |
+| D-21 | Tabela C.44 / C.3.3.2 | Condições simuladas versus erros de plataforma/rede reais e pedidos pendentes entre sessões | 102/200/400 decorrem de condições explícitas; recusa 200 de pedido que atravessa sessão e seleção múltipla ausente são limitações do mock, não novos cenários de conformidade |
+
+IDs TC nesta tabela abreviam ST3_C_TC_047_. Decisões futuras que dependam de interpretação incompatível exigem deliberação antes de implementar.
